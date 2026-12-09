@@ -60,10 +60,11 @@
     .project-card {
         display: flex;
         flex-direction: column;
-        padding: var(--space-md);
+        padding: var(--space-md) var(--space-md) var(--space-lg);
         background-color: var(--color-surface);
         border-radius: var(--radius-md);
         box-shadow: var(--shadow-sm);
+        border-bottom: 1px solid var(--color-chrome-border);
     }
 
     .project-name {

@@ -5,6 +5,7 @@
 #let is-sysadmin = profile == "systemadministrator"
 #let is-conservative = profile == "administrator"
 #let is-functional = profile == "organization-builder"
+#let is-community-builder = profile == "community-builder"
 
 #let skill-tag(label) = {
   if is-conservative {
@@ -85,7 +86,7 @@
   #v(2pt)
   #text(size: 9pt, fill: luma(110))[#data.summary.location]
   #v(6pt)
-  #text(size: if is-functional { 9.5pt } else { 9pt }, fill: luma(70))[#data.summary.bio]
+  #text(size: if is-functional { 10pt } else { 9.5pt }, fill: luma(45))[#data.summary.bio]
   #if data.contact.len() > 0 [
     #v(6pt)
     #line(length: 100%, stroke: 0.5pt + luma(210))
@@ -109,83 +110,93 @@
 
 #let entry-gap = if is-functional { 0.7em } else { 0.5em }
 
+#let date-pill(start, end) = {
+  box(
+    fill: accent.lighten(90%),
+    stroke: 0.5pt + accent.lighten(50%),
+    radius: 2pt,
+    inset: (x: 5pt, y: 2pt),
+  )[
+    #text(size: 7.5pt, weight: 600, fill: accent)[
+      #start — #if end == none { data.labels.present } else { end }
+    ]
+  ]
+}
+
 #let render-work(entries, hero-company: false) = {
   for (i, entry) in entries.enumerate() {
-    if is-conservative and i > 0 {
-      v(1pt)
-      line(length: 100%, stroke: 0.3pt + luma(200))
-      v(3pt)
+    if i > 0 {
+      v(2pt)
+      line(length: 100%, stroke: 0.4pt + luma(215))
+      v(4pt)
     }
     block(breakable: false, below: entry-gap)[
       #grid(
         columns: (1fr, auto),
         gutter: 0.5em,
+        align: (left, right),
         {
           if hero-company [
-            #text(size: 10pt, weight: "bold")[#entry.company] #h(4pt) #text(size: 9pt, fill: luma(70), style: "italic")[#entry.role]
+            #text(size: 10pt, weight: "bold")[#entry.company] #h(4pt) #text(size: 9pt, fill: luma(60), style: "italic")[#entry.role]
           ] else [
             #text(size: 10pt, weight: "bold")[#entry.role]
           ]
         },
-        text(size: 8pt, fill: luma(110))[
-          #entry.startDate — #if entry.endDate == none { data.labels.present } else { entry.endDate }
-        ],
+        date-pill(entry.startDate, entry.endDate),
       )
       #if not hero-company [
-        #text(size: 9pt, fill: luma(70))[#entry.company]
+        #text(size: 9pt, weight: 500, fill: luma(60))[#entry.company]
       ]
       #v(2pt)
       #for bullet in entry.description [
-        #pad(left: 0.6em)[
-          #text(size: 9pt, fill: luma(50))[• #bullet]
+        #pad(left: 0.8em)[
+          #text(size: 9pt, fill: luma(40))[• #bullet]
         ]
-      ]
-      #if entry.skillTags.len() > 0 [
-        #v(3pt)
-        #render-inline-skills(entry.skillTags)
       ]
     ]
   }
 }
 
 #let render-education(entries) = {
-  for entry in entries {
+  for (i, entry) in entries.enumerate() {
+    if i > 0 {
+      v(2pt)
+      line(length: 100%, stroke: 0.4pt + luma(215))
+      v(4pt)
+    }
     block(breakable: false, below: entry-gap)[
       #grid(
         columns: (1fr, auto),
         gutter: 0.5em,
         align: (left, right),
-        text(size: 10pt, weight: "bold")[#entry.field],
-        align(right, stack(
-          dir: ttb,
-          spacing: 2pt,
-          if entry.credits != none [
-            box(
+        [
+          #text(size: 10pt, weight: "bold")[#entry.field]
+          #if entry.credits != none [
+            #h(6pt)
+            #box(
               fill: accent.lighten(88%),
               stroke: 0.5pt + accent.lighten(60%),
               radius: 2pt,
               inset: (x: 5pt, y: 2pt),
             )[
-              #text(size: 8pt, weight: "bold", fill: accent)[
+              #text(size: 7.5pt, weight: "bold", fill: accent)[
                 #entry.credits #data.labels.educationCreditsUnit
               ]
             ]
-          ],
-          text(size: 8pt, fill: luma(110))[
-            #entry.startDate — #if entry.endDate == none { data.labels.present } else { entry.endDate }
-          ],
-        )),
+          ]
+        ],
+        date-pill(entry.startDate, entry.endDate),
       )
-      #text(size: 9pt, fill: luma(70))[
+      #text(size: 9pt, weight: 500, fill: luma(60))[
         #entry.institution
-        #h(0.25em)
-        #text(fill: luma(110))[·]
-        #h(0.25em)
+        #h(0.3em)
+        #text(fill: luma(130))[·]
+        #h(0.3em)
         #entry.degree
       ]
       #if entry.description != none [
         #v(2pt)
-        #text(size: 9pt, fill: luma(50))[#entry.description]
+        #text(size: 9pt, fill: luma(40))[#entry.description]
       ]
     ]
   }
@@ -219,9 +230,9 @@
         gutter: 0.5em,
         align: (left, right),
         text(size: 9.5pt, weight: "bold")[#group.degree],
-        if group.credits != none and group.credits > 0 [
+        if group.credits != none and group.credits > 0 {
           text(size: 8pt, weight: "bold", fill: accent)[#group.credits #data.labels.educationCreditsUnit]
-        ],
+        },
       )
       #v(4pt)
 
@@ -331,35 +342,42 @@
     )
   } else if is-conservative {
     grid(
-      columns: (auto, 1fr),
-      column-gutter: 1.2em,
-      row-gutter: 0.5em,
-      ..categories.map(cat => (
-        [#text(size: 9pt, weight: "bold")[#cat.category]],
-        [#text(size: 8pt, fill: luma(60))[#cat.skills.join("  ·  ")]],
-      )).flatten()
+      columns: (1fr, 1fr),
+      column-gutter: 1.5em,
+      row-gutter: 0.7em,
+      ..categories.map(cat => block(breakable: false)[
+        #text(size: 9pt, weight: "bold", tracking: 0.04em, fill: accent)[#upper(cat.category)]
+        #v(3pt)
+        #line(length: 100%, stroke: 0.5pt + accent.lighten(60%))
+        #v(4pt)
+        #par(leading: 0.75em)[
+          #text(size: 8.5pt, fill: luma(40))[#cat.skills.join("  ·  ")]
+        ]
+      ])
     )
   } else {
-    for cat in categories {
-      block(below: entry-gap)[
+    grid(
+      columns: (1fr, 1fr),
+      column-gutter: 1.5em,
+      row-gutter: 0.6em,
+      ..categories.map(cat => [
         #text(size: 9pt, weight: "bold", tracking: 0.03em)[#upper(cat.category)]
         #v(3pt)
         #render-inline-skills(cat.skills)
-      ]
-    }
+      ])
+    )
   }
 }
 
 #let render-languages(entries) = {
-  for entry in entries {
-    block(below: 3pt)[
-      #grid(
-        columns: (1fr, auto),
-        text(size: 9pt, weight: 600)[#entry.language],
-        text(size: 8pt, fill: luma(110), style: "italic")[#entry.proficiency],
-      )
-    ]
-  }
+  grid(
+    columns: (1fr,) * calc.min(entries.len(), 3),
+    column-gutter: 1.5em,
+    row-gutter: 0.5em,
+    ..entries.map(entry => [
+      #text(size: 9pt, weight: 600)[#entry.language] #h(4pt) #text(size: 8pt, fill: luma(110), style: "italic")[#entry.proficiency]
+    ])
+  )
 }
 
 #let render-qualities(entries) = {
@@ -373,8 +391,11 @@
 }
 
 #let render-certificates(entries) = {
-  for entry in entries {
-    block(breakable: false, below: 0.4em)[
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.5em,
+    row-gutter: 0.6em,
+    ..entries.map(entry => block(breakable: false)[
       #grid(
         columns: (1fr, auto),
         [
@@ -383,13 +404,19 @@
         ],
         text(size: 8pt, fill: luma(110))[#entry.date],
       )
-    ]
-  }
+      #if entry.credentialUrl != none [
+        #text(size: 8pt, fill: accent)[#underline(offset: 2pt, stroke: 0.5pt + accent)[#link(entry.credentialUrl)[#data.labels.viewCredential]]]
+      ]
+    ])
+  )
 }
 
 #let render-projects(entries) = {
-  for project in entries {
-    block(breakable: false, below: entry-gap)[
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.5em,
+    row-gutter: 0.8em,
+    ..entries.enumerate().map(((i, project)) => block(breakable: false, below: 0.2em)[
       #text(size: 9pt, weight: "bold")[#project.name]
       #linebreak()
       #text(size: 8pt, fill: luma(70))[#project.description]
@@ -413,8 +440,12 @@
           #text(size: 8pt, fill: accent)[#underline(offset: 2pt, stroke: 0.5pt + accent)[#link(project.liveUrl)[#data.labels.liveDemo]]]
         ]
       }
-    ]
-  }
+      #if i < entries.len() - 1 [
+        #v(6pt)
+        #line(length: 100%, stroke: 0.4pt + luma(215))
+      ]
+    ])
+  )
 }
 
 #let render-contact(entries) = {
@@ -443,6 +474,9 @@
     heading(level: 1)[#data.labels.coursework]
     render-coursework(data.courseworkGroups, data.courseworkReplaced)
   } else if section == "skills" and data.skills.len() > 0 {
+    if is-community-builder {
+      pagebreak(weak: false)
+    }
     heading(level: 1)[#data.labels.skills]
     render-skills(data.skills)
   } else if section == "languages" and data.languages.len() > 0 {

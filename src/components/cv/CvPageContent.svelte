@@ -16,6 +16,7 @@
     import Projects from './Projects.svelte';
     import Qualities from './Qualities.svelte';
     import ProfileSelector from './ProfileSelector.svelte';
+    import { cvPdfFilename, cvPdfHref, downloadCvPdf } from '../../lib/cv-pdf-download';
 
     export let cv: CvData;
     export let t: Translations;
@@ -33,6 +34,16 @@
     $: summary = activeProfile ? activeProfile.summary : cv.summary;
     $: accentColor = activeProfile?.accentColor ?? defaultAccent;
     $: profileId = activeProfile?.id ?? 'all';
+    $: pdfHref = cvPdfHref(profileId, lang);
+    $: pdfDownloadName = cvPdfFilename(profileId, lang);
+
+    async function onDownloadPdf(event: MouseEvent) {
+        event.preventDefault();
+        const saved = await downloadCvPdf(pdfHref, pdfDownloadName);
+        if (!saved) {
+            window.open(pdfHref, '_blank', 'noopener');
+        }
+    }
     $: skillsIndex = sections.indexOf('skills');
 
     function isCompactSection(sectionKey: CvSectionKey): boolean {
@@ -90,14 +101,17 @@
 
     <div class="cv-toolbar">
         <ProfileSelector activeProfileId={activeProfile?.id ?? null} {lang} allProfilesLabel={t.cv.allProfiles} />
-        <span
-            class="download-btn disabled"
+        <a
+            class="download-btn"
+            href={pdfHref}
+            type="application/pdf"
+            download={pdfDownloadName}
             aria-label={t.cv.download}
-            aria-disabled="true"
+            on:click={onDownloadPdf}
         >
             <Fa icon={faDownload} />
             {t.cv.download}
-        </span>
+        </a>
     </div>
 
     {#each contentSections as sectionKey (sectionKey)}
@@ -237,12 +251,6 @@
     .download-btn:hover {
         background-color: var(--color-accent);
         color: var(--color-bg, white);
-    }
-
-    .download-btn.disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
-        pointer-events: none;
     }
 
     .career-view-controls {

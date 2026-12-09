@@ -3,7 +3,7 @@ import type { CvDataMap } from '../types/cv.types';
 export const cvData: CvDataMap = {
 	no: {
 		summary: {
-			title: 'Organisasjonsutvikler || teknologientusiast || systemadministrator || ÅKK-forkjemper',
+			title: 'Organisasjonsutvikler · teknologientusiast · systemadministrator · ÅKK-forkjemper',
 			bio: 'Teknologientusiast med erfaring innen organisasjonsledelse, programvareutvikling og systemadministrasjon. Brenner for å skape engasjement og vekst gjennom strategisk kommunikasjon og relasjonsbygging, med fokus på IT-prosjekter og åpen kildekode (ÅKK). Elsker å forme, vedlikeholde og effektivisere organisasjonsstrukturer og prosedyrer.',
 			location: 'Bergen, Norge'
 		},
@@ -509,7 +509,7 @@ export const cvData: CvDataMap = {
 	},
 	en: {
 		summary: {
-			title: 'Organization Developer || Technology Enthusiast || System Administrator || Open Source Advocate',
+			title: 'Organization Developer · Technology Enthusiast · System Administrator · Open Source Advocate',
 			bio: 'Technology enthusiast with experience in organizational leadership, software development and system administration. Passionate about creating engagement and growth through strategic communication and relationship building, with a focus on IT projects and open source. Loves shaping, maintaining and streamlining organizational structures and procedures.',
 			location: 'Bergen, Norway'
 		},

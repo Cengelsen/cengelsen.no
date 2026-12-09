@@ -32,32 +32,43 @@ function typstChildEnv(): NodeJS.ProcessEnv {
 	return { ...process.env, PATH: SAFE_CHILD_PATH };
 }
 
-function resolveTypstExecutable(): string {
-	const explicit = process.env.TYPST;
-	if (explicit) {
-		if (!existsSync(explicit)) {
-			throw new Error(`TYPST environment variable points to missing file: ${explicit}`);
-		}
-		return explicit;
+function firstExistingPath(paths: string[]): string | undefined {
+	for (const path of paths) {
+		if (existsSync(path)) return path;
 	}
+}
 
-	const candidates = [
+function typstFromTypstEnv(): string | undefined {
+	const explicit = process.env.TYPST;
+	if (!explicit) return undefined;
+	if (!existsSync(explicit)) {
+		throw new Error(`TYPST environment variable points to missing file: ${explicit}`);
+	}
+	return explicit;
+}
+
+function typstSearchPaths(): string[] {
+	const fixed = [
 		...TYPST_SYSTEM_DIRS.map((dir) => join(dir, 'typst')),
 		...(process.env.HOME ? [join(process.env.HOME, '.local/bin/typst')] : [])
 	];
-
-	for (const candidate of candidates) {
-		if (existsSync(candidate)) return candidate;
-	}
-
 	const pathEnv = process.env.PATH;
-	if (pathEnv) {
-		for (const dir of pathEnv.split(delimiter)) {
-			if (!dir) continue;
-			const candidate = resolve(dir, 'typst');
-			if (existsSync(candidate)) return candidate;
-		}
-	}
+	if (!pathEnv) return fixed;
+
+	const fromPath = pathEnv
+		.split(delimiter)
+		.filter(Boolean)
+		.map((dir) => resolve(dir, 'typst'));
+
+	return [...fixed, ...fromPath];
+}
+
+function resolveTypstExecutable(): string {
+	const fromEnv = typstFromTypstEnv();
+	if (fromEnv) return fromEnv;
+
+	const found = firstExistingPath(typstSearchPaths());
+	if (found) return found;
 
 	throw new Error('typst executable not found');
 }
@@ -71,21 +82,11 @@ function runTypst(args: string[], options: { cwd?: string } = {}): void {
 	});
 }
 
-const ACCENT_HEX: Record<string, string> = {
-	'oklch(55% 0.2 250)': '#2563eb',
-	'oklch(50% 0.14 165)': '#2d7a6a',
-	'oklch(35% 0.10 260)': '#1e3a5f',
-	'oklch(65% 0.18 50)': '#c27832',
-	'oklch(80% 0.16 75)': '#b89530'
-};
-
-const DEFAULT_ACCENT = 'oklch(80% 0.16 75)';
+const UNIFIED_ACCENT_HEX = '#1e3a5f';
 const DEFAULT_SECTIONS = [
-	'qualities',
 	'experience',
 	'volunteer',
 	'education',
-	'coursework',
 	'skills',
 	'languages',
 	'certificates',
@@ -93,9 +94,6 @@ const DEFAULT_SECTIONS = [
 	'contact'
 ];
 
-function toHex(oklch: string): string {
-	return ACCENT_HEX[oklch] ?? '#555555';
-}
 
 function filterByProfile<T extends { profiles?: string[] }>(
 	entries: T[],
@@ -215,7 +213,7 @@ function buildPdfPayload(
 ) {
 	const summary = profile ? profile.summary : cv.summary;
 	const sections = profile ? profile.sections : DEFAULT_SECTIONS;
-	const accentColor = profile ? toHex(profile.accentColor) : toHex(DEFAULT_ACCENT);
+	const accentColor = UNIFIED_ACCENT_HEX;
 	const coursework = processCoursework(filtered.coursework, typeLabels, lang);
 
 	return {

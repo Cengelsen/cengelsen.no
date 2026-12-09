@@ -63,7 +63,7 @@ export const translations: TranslationMap = {
 			viewProject: 'Source code',
 			liveDemo: 'Live demo',
 			allProfiles: 'All',
-			download: 'Download PDF (coming soon)'
+			download: 'Download PDF'
 		}
 	},
 	no: {
@@ -128,7 +128,7 @@ export const translations: TranslationMap = {
 			viewProject: 'Kildekode',
 			liveDemo: 'Live demo',
 			allProfiles: 'Alt',
-			download: 'Last ned PDF (kommer snart)'
+			download: 'Last ned PDF'
 		}
 	}
 };
