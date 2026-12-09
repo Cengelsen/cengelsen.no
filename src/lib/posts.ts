@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { promises as fs } from 'fs';
-import path from 'path';
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
 import matter from 'gray-matter';
 import { renderMarkdown } from './markdown';
 
@@ -28,7 +28,11 @@ function normalizePubDate(value: unknown): string {
 		return value.toISOString();
 	}
 
-	return String(value);
+	if (typeof value === 'string' || typeof value === 'number' || typeof value === 'bigint') {
+		return String(value);
+	}
+
+	return '';
 }
 
 interface LoadPostsOptions {

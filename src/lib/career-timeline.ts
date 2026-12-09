@@ -1,10 +1,5 @@
 import type { Education, WorkExperience } from '../types/cv.types';
-import {
-	currentMonthIndex,
-	endCvDate,
-	parseCvDate,
-	type MonthIndex
-} from './cv-dates';
+import { currentMonthIndex, endCvDate, parseCvDate } from './cv-dates';
 
 export type CareerEntryKind = 'experience' | 'volunteer' | 'education';
 
@@ -33,15 +28,15 @@ export interface CareerTimelineEntry {
 	url?: string;
 	startDate: string;
 	endDate?: string;
-	startMonth: MonthIndex;
-	endMonth: MonthIndex;
+	startMonth: number;
+	endMonth: number;
 	lane: number;
 	color: string;
 }
 
 export interface TimelineTick {
 	/** January 1 of the year, when it falls inside the axis range. */
-	month: MonthIndex;
+	month: number;
 	label: string;
 	/** When the Jan tick sits on the axis max, the label extends right/down into the year. */
 	align: 'start' | 'end';
@@ -51,19 +46,19 @@ export interface CareerTimelineLayout {
 	items: CareerTimelineEntry[];
 	laneCount: number;
 	window: TimelineWindow;
-	axisMinMonth: MonthIndex;
-	axisMaxMonth: MonthIndex;
+	axisMinMonth: number;
+	axisMaxMonth: number;
 	/** Latest month shown for entries (present, or axis max when earlier). */
-	displayMaxMonth: MonthIndex;
+	displayMaxMonth: number;
 	/** Vertical (desktop) / horizontal (mobile) lines at each 1 January within the axis. */
-	gridLines: MonthIndex[];
+	gridLines: number[];
 	ticks: TimelineTick[];
 }
 
 export interface TimelineWindow {
 	index: number;
-	minMonth: MonthIndex;
-	maxMonth: MonthIndex;
+	minMonth: number;
+	maxMonth: number;
 }
 
 export interface CareerTimelineLaneLayout {
@@ -158,7 +153,7 @@ interface CareerTimelineSource {
 	endDate?: string;
 }
 
-function overlaps(startA: MonthIndex, endA: MonthIndex, startB: MonthIndex, endB: MonthIndex): boolean {
+function overlaps(startA: number, endA: number, startB: number, endB: number): boolean {
 	return startA <= endB && startB <= endA;
 }
 
@@ -172,8 +167,8 @@ function organizationColor(organization: string, palette: Map<string, string>): 
 	return color;
 }
 
-function buildJanuaryGridLines(axisMinMonth: MonthIndex, axisMaxMonth: MonthIndex): MonthIndex[] {
-	const lines: MonthIndex[] = [];
+function buildJanuaryGridLines(axisMinMonth: number, axisMaxMonth: number): number[] {
+	const lines: number[] = [];
 	const startYear = Math.floor(axisMinMonth / 12);
 	const endYear = Math.floor(axisMaxMonth / 12);
 
@@ -187,7 +182,7 @@ function buildJanuaryGridLines(axisMinMonth: MonthIndex, axisMaxMonth: MonthInde
 	return lines;
 }
 
-function buildRangeTicks(axisMinMonth: MonthIndex, axisMaxMonth: MonthIndex): TimelineTick[] {
+function buildRangeTicks(axisMinMonth: number, axisMaxMonth: number): TimelineTick[] {
 	return buildJanuaryGridLines(axisMinMonth, axisMaxMonth).map((month) => ({
 		month,
 		label: String(Math.floor(month / 12)),
@@ -197,8 +192,8 @@ function buildRangeTicks(axisMinMonth: MonthIndex, axisMaxMonth: MonthIndex): Ti
 }
 
 export function buildTimelineWindows(
-	presentMonth: MonthIndex = currentMonthIndex(),
-	earliestMonth: MonthIndex = TIMELINE_EARLIEST_MONTH
+	presentMonth: number = currentMonthIndex(),
+	earliestMonth: number = TIMELINE_EARLIEST_MONTH
 ): TimelineWindow[] {
 	const windows: TimelineWindow[] = [];
 	let maxMonth = presentMonth;
@@ -220,8 +215,8 @@ export function buildTimelineWindows(
 
 function timelineAxisRange(
 	window: TimelineWindow,
-	presentMonth: MonthIndex
-): { axisMinMonth: MonthIndex; axisMaxMonth: MonthIndex; displayMaxMonth: MonthIndex } {
+	presentMonth: number
+): { axisMinMonth: number; axisMaxMonth: number; displayMaxMonth: number } {
 	const axisMinMonth = window.minMonth;
 	const axisMaxMonth = window.minMonth + TIMELINE_WINDOW_MONTHS;
 	const displayMaxMonth = Math.min(axisMaxMonth, presentMonth);
@@ -229,17 +224,17 @@ function timelineAxisRange(
 }
 
 function entryOverlapsAxisRange(
-	startMonth: MonthIndex,
-	endMonth: MonthIndex,
-	axisMinMonth: MonthIndex,
-	displayMaxMonth: MonthIndex
+	startMonth: number,
+	endMonth: number,
+	axisMinMonth: number,
+	displayMaxMonth: number
 ): boolean {
 	return overlaps(startMonth, endMonth, axisMinMonth, displayMaxMonth);
 }
 
 export function formatWindowLabel(
 	window: TimelineWindow,
-	presentMonth: MonthIndex = currentMonthIndex()
+	presentMonth: number = currentMonthIndex()
 ): string {
 	const minYear = Math.floor(window.minMonth / 12);
 	const { displayMaxMonth } = timelineAxisRange(window, presentMonth);
@@ -274,7 +269,7 @@ function educationSource(entry: Education): CareerTimelineSource {
 
 function assignLanes(
 	sources: CareerTimelineSource[],
-	presentMonth: MonthIndex,
+	presentMonth: number,
 	palette: Map<string, string>
 ): { items: CareerTimelineEntry[]; laneCount: number } {
 	const sorted = [...sources].sort((a, b) => {
@@ -287,7 +282,7 @@ function assignLanes(
 		return endCvDate(a.endDate, presentMonth) - endCvDate(b.endDate, presentMonth);
 	});
 
-	const lanes: { start: MonthIndex; end: MonthIndex }[][] = [];
+	const lanes: { start: number; end: number }[][] = [];
 	const items: CareerTimelineEntry[] = [];
 
 	for (const source of sorted) {
@@ -323,7 +318,7 @@ export function buildCareerTimeline(
 	volunteer: WorkExperience[],
 	education: Education[],
 	window: TimelineWindow,
-	presentMonth: MonthIndex = currentMonthIndex()
+	presentMonth: number = currentMonthIndex()
 ): CareerTimelineLayout {
 	const palette = new Map<string, string>();
 
@@ -370,8 +365,8 @@ export function earliestCareerMonth(
 	experience: WorkExperience[],
 	volunteer: WorkExperience[],
 	education: Education[],
-	presentMonth: MonthIndex = currentMonthIndex()
-): MonthIndex {
+	presentMonth: number = currentMonthIndex()
+): number {
 	const allSources: CareerTimelineSource[] = [
 		...experience.map((entry) => workSource(entry, 'experience')),
 		...education.map(educationSource),
@@ -392,7 +387,7 @@ export function buildMobileCareerTimeline(
 	experience: WorkExperience[],
 	volunteer: WorkExperience[],
 	education: Education[],
-	presentMonth: MonthIndex = currentMonthIndex()
+	presentMonth: number = currentMonthIndex()
 ): CareerTimelineLayout {
 	const palette = new Map<string, string>();
 	const minMonth = earliestCareerMonth(experience, volunteer, education, presentMonth);
@@ -486,9 +481,9 @@ export function plotTimeWidthRem(): number {
 }
 
 export function monthPositionPadded(
-	month: MonthIndex,
-	minMonth: MonthIndex,
-	maxMonth: MonthIndex,
+	month: number,
+	minMonth: number,
+	maxMonth: number,
 	insetPercent: number = MOBILE_AXIS_INSET_PERCENT
 ): number {
 	const span = Math.max(maxMonth - minMonth, 1);
@@ -525,11 +520,11 @@ function clampBarSpan(
 	return { newerEdge: clampedNewer, olderEdge: expandOlder, span: expandOlder - clampedNewer };
 }
 export function clippedBarPositionVertical(
-	startMonth: MonthIndex,
-	endMonth: MonthIndex,
-	axisMinMonth: MonthIndex,
-	axisMaxMonth: MonthIndex,
-	displayMaxMonth: MonthIndex,
+	startMonth: number,
+	endMonth: number,
+	axisMinMonth: number,
+	axisMaxMonth: number,
+	displayMaxMonth: number,
 	padded = false
 ): { top: number; height: number } | null {
 	const visibleStart = Math.max(startMonth, axisMinMonth);
@@ -554,7 +549,7 @@ export function mobileLaneOffset(
 	return { left: laneIndex * width, width };
 }
 
-export function mobilePlotHeightRem(axisMinMonth: MonthIndex, axisMaxMonth: MonthIndex): number {
+export function mobilePlotHeightRem(axisMinMonth: number, axisMaxMonth: number): number {
 	const monthSpan = Math.max(axisMaxMonth - axisMinMonth, 1);
 	return monthSpan * MOBILE_TIME_SCALE_REM + PLOT_PADDING_REM;
 }
@@ -574,11 +569,11 @@ export function mobilePlotWidthRem(categories: CareerTimelineCategoryLayout[]): 
 }
 
 export function clippedBarPosition(
-	startMonth: MonthIndex,
-	endMonth: MonthIndex,
-	axisMinMonth: MonthIndex,
-	axisMaxMonth: MonthIndex,
-	displayMaxMonth: MonthIndex
+	startMonth: number,
+	endMonth: number,
+	axisMinMonth: number,
+	axisMaxMonth: number,
+	displayMaxMonth: number
 ): { left: number; width: number } | null {
 	const visibleStart = Math.max(startMonth, axisMinMonth);
 	const visibleEndInclusive = Math.min(endMonth, displayMaxMonth);
@@ -600,16 +595,16 @@ export function plotHeightRem(lanes: CareerTimelineLaneLayout[]): number {
 	);
 }
 
-export function monthPosition(month: MonthIndex, minMonth: MonthIndex, maxMonth: MonthIndex): number {
+export function monthPosition(month: number, minMonth: number, maxMonth: number): number {
 	const span = Math.max(maxMonth - minMonth, 1);
 	return ((maxMonth - month) / span) * 100;
 }
 
 /** Horizontal axis: present (left) ends at the buffer, older months extend right. */
 export function monthPositionWithPresentBuffer(
-	month: MonthIndex,
-	minMonth: MonthIndex,
-	maxMonth: MonthIndex,
+	month: number,
+	minMonth: number,
+	maxMonth: number,
 	bufferPercent: number = PRESENT_BUFFER_PERCENT
 ): number {
 	const span = Math.max(maxMonth - minMonth, 1);

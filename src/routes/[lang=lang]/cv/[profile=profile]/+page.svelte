@@ -18,4 +18,4 @@
 	<title>{profile?.summary.title ?? t.cv.pageTitle} — Christian Kårbø Engelsen</title>
 </svelte:head>
 
-<CvPageContent {cv} {t} activeProfile={profile} lang={$page.params.lang} />
+<CvPageContent {cv} {t} activeProfile={profile} {lang} />

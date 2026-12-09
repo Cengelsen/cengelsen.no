@@ -39,7 +39,7 @@ const SEMESTER_CODE_PATTERN = /^([HV])(\d{2})$/;
 
 /** H23 → H23 (no) or Autumn 2023 (en); V23 → V23 (no) or Spring 2023 (en). */
 export function formatCourseSemester(code: string, lang: Lang): string {
-	const match = code.match(SEMESTER_CODE_PATTERN);
+	const match = SEMESTER_CODE_PATTERN.exec(code);
 	if (!match) return code;
 
 	const [, season, yearSuffix] = match;

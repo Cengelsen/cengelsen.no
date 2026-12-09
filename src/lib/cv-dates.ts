@@ -1,21 +1,18 @@
 import type { Lang } from './posts';
 
-/** Month index where 0 = Jan 2000 (i.e. year * 12 + month - 1). */
-export type MonthIndex = number;
-
 const CV_DATE_LOCALES: Record<Lang, string> = {
 	en: 'en-GB',
 	no: 'nb-NO'
 };
 
-export function parseCvDate(date: string): MonthIndex {
+export function parseCvDate(date: string): number {
 	const [yearPart, monthPart] = date.split('-');
 	const year = Number(yearPart);
 	const month = monthPart ? Number(monthPart) : 1;
 	return year * 12 + (month - 1);
 }
 
-export function endCvDate(date: string | undefined, presentMonth: MonthIndex): MonthIndex {
+export function endCvDate(date: string | undefined, presentMonth: number): number {
 	if (!date) return presentMonth;
 	const [yearPart, monthPart] = date.split('-');
 	const year = Number(yearPart);
@@ -23,7 +20,8 @@ export function endCvDate(date: string | undefined, presentMonth: MonthIndex): M
 	return year * 12 + (month - 1);
 }
 
-export function currentMonthIndex(): MonthIndex {
+/** Month index where 0 = Jan 2000 (i.e. year * 12 + month - 1). */
+export function currentMonthIndex(): number {
 	const now = new Date();
 	return now.getFullYear() * 12 + now.getMonth();
 }

@@ -10,11 +10,11 @@ export interface SitemapUrl {
 
 function escapeXml(value: string): string {
 	return value
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;')
-		.replace(/'/g, '&apos;');
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
+		.replaceAll("'", '&apos;');
 }
 
 function formatLastmod(isoDate: string): string | undefined {
@@ -30,11 +30,22 @@ function formatLastmod(isoDate: string): string | undefined {
 	return date.toISOString().slice(0, 10);
 }
 
+function normalizeSitemapPath(pathname: string): string {
+	if (pathname === '/') return '/';
+
+	let path = pathname;
+	while (path.length > 1 && path.endsWith('/')) {
+		path = path.slice(0, -1);
+	}
+
+	return path || '/';
+}
+
 export async function collectSitemapUrls(site: string): Promise<SitemapUrl[]> {
 	const urls: SitemapUrl[] = [];
 
 	const add = (pathname: string, options: Omit<SitemapUrl, 'loc'> = {}) => {
-		const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/';
+		const path = normalizeSitemapPath(pathname);
 		urls.push({ loc: `${site}${path}`, ...options });
 	};
 

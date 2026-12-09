@@ -20,10 +20,16 @@ export function groupCourseworkByDegree(
 		if (entry.degrees.length === 0) return acc;
 
 		const primaryDegree = entry.degrees[0];
-		(acc[primaryDegree] ??= { primary: [], overlap: [] }).primary.push(entry);
+		if (!acc[primaryDegree]) {
+			acc[primaryDegree] = { primary: [], overlap: [] };
+		}
+		acc[primaryDegree].primary.push(entry);
 
 		for (const degree of entry.degrees.slice(1)) {
-			(acc[degree] ??= { primary: [], overlap: [] }).overlap.push(entry);
+			if (!acc[degree]) {
+				acc[degree] = { primary: [], overlap: [] };
+			}
+			acc[degree].overlap.push(entry);
 		}
 
 		return acc;
