@@ -8,7 +8,7 @@ const manifest: ProjectsManifest = projectsManifest;
 /** GitHub owner login → display label on the projects page */
 const ORGANIZATION_LABELS: Record<string, string> = {
 	aisnorway: 'AI Safety Norway',
-	boskonf: 'boskonf',
+	boskonf: 'Bergen Open Source',
 	kvarteret: 'Det Akademiske Kvarter',
 	'srib-dev': 'Studentradioen i Bergen',
 	'fribyte-code': 'friByte'

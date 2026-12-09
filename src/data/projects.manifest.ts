@@ -35,9 +35,7 @@ export const projectsManifest: ProjectsManifest = {
 			"Cengelsen/mero",
 			"Cengelsen/rockhardfoundation.org",
 			"AndreasOpdahl/Demokratibasen-UiB-Ide",
-			"codeberg:boskonf/boskonf.no"
-		],
-		"forceInclude": [
+			"codeberg:boskonf/boskonf.no",
 			"codeberg:boskonf/frikode.no"
 		],
 		"extraOrgs": [
@@ -628,7 +626,7 @@ export const projectsManifest: ProjectsManifest = {
 			"isArchived": false,
 			"isPrivate": false,
 			"pushedAt": "2026-10-15T19:37:16+02:00",
-			"includeOnSite": true
+			"includeOnSite": false
 		},
 		{
 			"id": "fribyte-code/fribyte.no",
@@ -875,9 +873,143 @@ export const projectsManifest: ProjectsManifest = {
 			"ownerLogin": "kvarteret",
 			"ownerType": "Organization",
 			"isFork": false,
-			"isArchived": false,
+			"isArchived": true,
 			"isPrivate": false,
-			"pushedAt": "2026-05-14T18:45:36Z",
+			"pushedAt": "2026-12-09T20:09:41Z",
+			"includeOnSite": true
+		},
+		{
+			"id": "kvarteret/kvarteret-astro",
+			"forge": "github",
+			"name": "kvarteret-astro",
+			"description": {
+				"no": "",
+				"en": ""
+			},
+			"techStack": [
+				"TypeScript",
+				"CSS",
+				"Astro",
+				"JavaScript"
+			],
+			"languages": {
+				"TypeScript": 138219,
+				"CSS": 46891,
+				"Astro": 28105,
+				"JavaScript": 6281,
+				"Makefile": 133
+			},
+			"githubUrl": "https://github.com/kvarteret/kvarteret-astro",
+			"sources": [
+				"rest_org_commits"
+			],
+			"affiliation": "organization",
+			"ownerLogin": "kvarteret",
+			"ownerType": "Organization",
+			"isFork": false,
+			"isArchived": true,
+			"isPrivate": false,
+			"pushedAt": "2026-12-09T20:02:15Z",
+			"includeOnSite": true
+		},
+		{
+			"id": "kvarteret/Personaldatabase_Backend",
+			"forge": "github",
+			"name": "Personaldatabase_Backend",
+			"description": {
+				"no": "",
+				"en": ""
+			},
+			"techStack": [
+				"C#"
+			],
+			"languages": {
+				"C#": 318365,
+				"Dockerfile": 562,
+				"HTML": 141
+			},
+			"githubUrl": "https://github.com/kvarteret/Personaldatabase_Backend",
+			"sources": [
+				"rest_org_commits"
+			],
+			"affiliation": "organization",
+			"ownerLogin": "kvarteret",
+			"ownerType": "Organization",
+			"isFork": false,
+			"isArchived": true,
+			"isPrivate": false,
+			"pushedAt": "2026-12-09T20:16:18Z",
+			"includeOnSite": true
+		},
+		{
+			"id": "kvarteret/Personaldatabase_Frontend",
+			"forge": "github",
+			"name": "Personaldatabase_Frontend",
+			"description": {
+				"no": "",
+				"en": ""
+			},
+			"techStack": [
+				"TypeScript",
+				"HTML",
+				"SCSS",
+				"JavaScript"
+			],
+			"languages": {
+				"TypeScript": 251222,
+				"HTML": 86439,
+				"SCSS": 67114,
+				"JavaScript": 1996,
+				"Dockerfile": 1994,
+				"Shell": 634
+			},
+			"githubUrl": "https://github.com/kvarteret/Personaldatabase_Frontend",
+			"sources": [
+				"rest_org_commits"
+			],
+			"affiliation": "organization",
+			"ownerLogin": "kvarteret",
+			"ownerType": "Organization",
+			"isFork": false,
+			"isArchived": true,
+			"isPrivate": false,
+			"pushedAt": "2026-12-09T20:23:12Z",
+			"includeOnSite": true
+		},
+		{
+			"id": "kvarteret/kvarteret_internbevis",
+			"forge": "github",
+			"name": "kvarteret_internbevis",
+			"description": {
+				"no": "Flutter-app for internbevis på mobil",
+				"en": "Flutter app for internbevis på mobil"
+			},
+			"techStack": [
+				"Dart",
+				"Flutter"
+			],
+			"languages": {
+				"Dart": 82043,
+				"CMake": 9325,
+				"C++": 5717,
+				"HTML": 1508,
+				"Ruby": 1414,
+				"C": 691,
+				"Swift": 676,
+				"Kotlin": 153,
+				"Objective-C": 38
+			},
+			"githubUrl": "https://github.com/kvarteret/kvarteret_internbevis",
+			"sources": [
+				"rest_org_commits"
+			],
+			"affiliation": "organization",
+			"ownerLogin": "kvarteret",
+			"ownerType": "Organization",
+			"isFork": false,
+			"isArchived": true,
+			"isPrivate": false,
+			"pushedAt": "2026-12-09T20:04:10Z",
 			"includeOnSite": true
 		},
 		{
@@ -982,7 +1114,7 @@ export const projectsManifest: ProjectsManifest = {
 				"hugo"
 			],
 			"githubUrl": "https://github.com/Cengelsen/2022.cengelsen.no",
-			"liveUrl": "http://cengelsen.no/",
+			"liveUrl": "https://cengelsen.no/",
 			"sources": [
 				"rest_owner"
 			],
