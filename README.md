@@ -46,7 +46,7 @@ yarn build      # Production build (runs CV PDF generation first)
 yarn preview    # Serve the production build locally
 ```
 
-`yarn build` runs `prebuild`, which needs the [Typst CLI](https://github.com/typst/typst) on your `PATH` to generate CV PDFs. Development (`yarn dev`) does not require Typst unless you work on the PDF pipeline.
+`yarn build` runs `prebuild`, which needs the [Typst CLI](https://github.com/typst/typst) on your `PATH` (or set `TYPST` to the binary path) to generate CV PDFs. GitHub Actions installs it via `setup-typst` in `.github/workflows/deploy.yml`. Development (`yarn dev`) does not require Typst unless you work on the PDF pipeline.
 
 ## License
 

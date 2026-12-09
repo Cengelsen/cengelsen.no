@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
-import { resolve, dirname, join } from 'node:path';
+import { resolve, dirname, join, delimiter } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { cvData } from '../src/data/cv.ts';
@@ -48,6 +48,15 @@ function resolveTypstExecutable(): string {
 
 	for (const candidate of candidates) {
 		if (existsSync(candidate)) return candidate;
+	}
+
+	const pathEnv = process.env.PATH;
+	if (pathEnv) {
+		for (const dir of pathEnv.split(delimiter)) {
+			if (!dir) continue;
+			const candidate = resolve(dir, 'typst');
+			if (existsSync(candidate)) return candidate;
+		}
 	}
 
 	throw new Error('typst executable not found');

@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: yarn
       - uses: typst-community/setup-typst@v4
+      - name: Pin Typst path for prebuild
+        run: echo "TYPST=$(command -v typst)" >> "$GITHUB_ENV"
       - run: yarn install --frozen-lockfile
       - run: yarn build
       - uses: actions/upload-pages-artifact@v3
