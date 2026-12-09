@@ -77,6 +77,7 @@ export const cvData: CvDataMap = {
 			companyUrl: 'https://fribyte.no',
 			role: 'Kommunikasjonsansvarlig',
 			startDate: '2026-08',
+			endDate: '2026-11',
 			description: [
 				'Ansvarlig for organisasjonens kommunikasjon og synlighet.'
 			],
@@ -88,6 +89,7 @@ export const cvData: CvDataMap = {
 			companyUrl: 'https://kvarteret.no',
 			role: 'IT-nestleder',
 			startDate: '2026-08',
+			endDate: '2026-11',
 			description: [
 				'Assisterer IT-leder med drift av IT-avdelingen og teknisk infrastruktur.'
 			],
@@ -99,6 +101,7 @@ export const cvData: CvDataMap = {
 			companyUrl: 'https://boskonf.no',
 			role: 'Leder',
 			startDate: '2025-02',
+			endDate: '2026-11',
 			description: [
 				'Medstifter av organisasjonen.',
 				'Anskaffet økonomiansvarlig og PR-ansvarlig.',
@@ -583,6 +586,7 @@ export const cvData: CvDataMap = {
 			companyUrl: 'https://fribyte.no',
 			role: 'Communications Manager',
 			startDate: '2026-08',
+			endDate: '2026-11',
 			description: [
 				'Responsible for the organization\'s communication and visibility.'
 			],
@@ -594,6 +598,7 @@ export const cvData: CvDataMap = {
 			companyUrl: 'https://kvarteret.no',
 			role: 'Deputy IT Manager',
 			startDate: '2026-08',
+			endDate: '2026-11',
 			description: [
 				'Assists the IT manager with IT department operations and technical infrastructure.'
 			],
@@ -605,6 +610,7 @@ export const cvData: CvDataMap = {
 			companyUrl: 'https://boskonf.no',
 			role: 'Leader',
 			startDate: '2025-02',
+			endDate: '2026-11',
 			description: [
 				'Co-founded the organization.',
 				'Recruited a finance manager and a PR manager.',
