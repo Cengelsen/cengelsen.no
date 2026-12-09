@@ -7,3 +7,5 @@ scripts/_cv-data.json
 
 # Mappe for utkast til blogginnlegg
 drafts/
+
+.env

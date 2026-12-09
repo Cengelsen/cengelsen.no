@@ -3,9 +3,10 @@
     import Footer from "./Footer.svelte";
     import { page } from "$app/stores";
 
-    $: isScrollable = ($page.route.id?.includes('/blog') || $page.route.id?.includes('/cv')) ?? false;
+    $: isScrollable = ($page.route.id?.includes('/blog') || $page.route.id?.includes('/cv') || $page.route.id?.includes('/projects')) ?? false;
     $: isHomePage = $page.route.id === '/[lang=lang]' || $page.route.id === '/';
-    $: contentMaxWidth = isHomePage ? '100%' : '700px';
+    $: isWidePage = ($page.route.id?.includes('/projects') || $page.route.id?.includes('/cv')) ?? false;
+    $: contentMaxWidth = isHomePage ? '100%' : isWidePage ? 'var(--max-content-width)' : '700px';
     $: lang = $page.params.lang ?? 'no';
 </script>
 

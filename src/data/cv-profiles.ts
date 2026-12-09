@@ -9,7 +9,6 @@ export const PROFILE_SLUGS = [
 	'researcher',
 	'community-builder'
 ] as const;
-export type ProfileSlug = (typeof PROFILE_SLUGS)[number];
 
 export const cvProfiles: CvProfileMap = {
 	no: {

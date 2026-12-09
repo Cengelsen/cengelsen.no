@@ -2,10 +2,11 @@
     import type { Project } from '../../types/cv.types';
     import Fa from 'svelte-fa';
     import { faGithub } from '@fortawesome/free-brands-svg-icons';
-    import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
+    import { faArrowUpRightFromSquare, faCodeBranch } from '@fortawesome/free-solid-svg-icons';
 
     export let entries: Project[];
     export let sourceLabel: string = 'Source code';
+    export let codebergSourceLabel: string = 'On Codeberg';
     export let liveDemoLabel: string = 'Live demo';
 </script>
 
@@ -31,6 +32,11 @@
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="project-link">
                         <Fa icon={faGithub} />
                         {sourceLabel}
+                    </a>
+                {:else if project.codebergUrl}
+                    <a href={project.codebergUrl} target="_blank" rel="noopener noreferrer" class="project-link">
+                        <Fa icon={faCodeBranch} />
+                        {codebergSourceLabel}
                     </a>
                 {/if}
                 {#if project.liveUrl}

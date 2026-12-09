@@ -58,6 +58,7 @@ export interface Project {
 	description: string;
 	techStack: string[];
 	githubUrl?: string;
+	codebergUrl?: string;
 	liveUrl?: string;
 	skillTags?: string[];
 	profiles?: string[];

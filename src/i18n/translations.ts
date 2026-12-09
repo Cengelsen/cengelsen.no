@@ -5,7 +5,15 @@ export const translations: TranslationMap = {
 		nav: {
 			home: 'Home',
 			blog: 'Blog',
+			projects: 'Projects',
 			cv: 'CV'
+		},
+		projects: {
+			title: 'Projects',
+			intro:
+				'Software and web projects I have built or contributed to, organized by organization. From personal experiments and coursework to production sites and open source on GitHub and Codeberg.',
+			personalCategory: 'Personal',
+			codebergSource: 'On Codeberg'
 		},
 		profile: {
 			description: 'A passionate developer with a love for creating innovative solutions.'
@@ -62,11 +70,18 @@ export const translations: TranslationMap = {
 		nav: {
 			home: 'Hjem',
 			blog: 'Blogg',
+			projects: 'Prosjekter',
 			cv: 'CV'
 		},
+		projects: {
+			title: 'Prosjekter',
+			intro:
+				'Programvare og nettprosjekter jeg har bygget eller bidratt til, gruppert etter organisasjon. Fra personlige eksperimenter og emnearbeid til produksjonssider og åpen kildekode på GitHub og Codeberg.',
+			personalCategory: 'Personlig',
+			codebergSource: 'På Codeberg'
+		},
 		profile: {
-			description:
-				'En lidenskapelig utvikler med et kjennetegn for å skape innovative løsninger.'
+			description: 'En engasjert utvikler med lidenskap for å skape innovative løsninger.'
 		},
 		recentPosts: {
 			title: 'Nylig aktivitet'

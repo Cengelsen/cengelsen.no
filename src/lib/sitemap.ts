@@ -44,6 +44,8 @@ export async function collectSitemapUrls(site: string): Promise<SitemapUrl[]> {
 	add('/en/blog', { priority: 0.8, changefreq: 'weekly' });
 	add('/cv', { priority: 0.7, changefreq: 'monthly' });
 	add('/en/cv', { priority: 0.7, changefreq: 'monthly' });
+	add('/projects', { priority: 0.75, changefreq: 'monthly' });
+	add('/en/projects', { priority: 0.75, changefreq: 'monthly' });
 
 	for (const profile of PROFILE_SLUGS) {
 		add(`/cv/${profile}`, { priority: 0.6, changefreq: 'monthly' });

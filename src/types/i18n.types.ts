@@ -4,7 +4,15 @@ export interface Translations {
 	nav: {
 		home: string;
 		blog: string;
+		projects: string;
 		cv: string;
+	};
+
+	projects: {
+		title: string;
+		intro: string;
+		personalCategory: string;
+		codebergSource: string;
 	};
 
 	profile: {
